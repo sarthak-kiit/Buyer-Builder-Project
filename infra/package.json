@@ -1,0 +1,14 @@
+{
+  "name": "@homefinder/infra",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "synth": "cdk synth --quiet",
+    "deploy": "cdk deploy --all"
+  },
+  "dependencies": { "aws-cdk-lib": "^2.279.0", "constructs": "^10.0.0" },
+  "devDependencies": { "aws-cdk": "^2.0.0", "esbuild": "^0.28.0" }
+}

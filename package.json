@@ -1,0 +1,29 @@
+{
+  "name": "homefinder",
+  "private": true,
+  "description": "Home finder for Bhubaneswar: a hobby project to learn AWS. Sample data only, no payments.",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "infra"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,blue \"npm run dev -w @homefinder/api\" \"npm run dev -w @homefinder/web\"",
+    "seed": "npm run seed -w @homefinder/api",
+    "test": "concurrently -g -n core,api,infra \"npm test -w @homefinder/core\" \"npm test -w @homefinder/api\" \"npm test -w @homefinder/infra\"",
+    "typecheck": "concurrently -g -n core,api,web,infra \"npm run typecheck -w @homefinder/core\" \"npm run typecheck -w @homefinder/api\" \"npm run typecheck -w @homefinder/web\" \"npm run typecheck -w @homefinder/infra\"",
+    "build": "npm run build -w @homefinder/web",
+    "journey": "node scripts/journey.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "concurrently": "^9.0.0",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.0",
+    "typescript": "~5.9.0",
+    "vitest": "^5.1.0"
+  }
+}

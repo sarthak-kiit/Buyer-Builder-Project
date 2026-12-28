@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.data/
+cdk.out/
+*.log
+.env
+.env.local
+next-env.d.ts
+*.tsbuildinfo
+e2e-shots/

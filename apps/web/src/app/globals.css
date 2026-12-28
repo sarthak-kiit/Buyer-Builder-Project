@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/*
+  Colours carry meaning, as in the design diagram: blue = buyer, orange = builder, green = good result,
+  yellow = scoring, plum = admin. Everything else stays neutral.
+*/
+@theme {
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --color-paper: #f3f5f7;
+  --color-card: #ffffff;
+  --color-ink: #17202b;
+  --color-muted: #566373;
+  --color-line: #d8dee5;
+  --color-buyer: #0f5aa8;
+  --color-buyer-soft: #e4eff9;
+  --color-builder: #b4510a;
+  --color-builder-soft: #fdefe0;
+  --color-good: #17703f;
+  --color-good-soft: #e2f3e8;
+  --color-score: #f0b41c;
+  --color-score-soft: #fdf4d9;
+  --color-admin: #7a2f7d;
+  --color-admin-soft: #f6e8f6;
+  --color-bad: #b3261e;
+  --color-bad-soft: #fbe9e7;
+  --radius-card: 10px;
+}
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; }
+  h1, h2, h3 { font-weight: 650; line-height: 1.15; text-wrap: balance; letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid var(--color-buyer); outline-offset: 2px; border-radius: 4px; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  .money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+}
