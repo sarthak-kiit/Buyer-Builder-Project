@@ -2,6 +2,8 @@ import type { Queryable } from "../ports";
 
 /** Ids only: domain events also go to analytics, so no names, emails or budgets. */
 export interface DomainEvents {
+  "builder.decided": { builderId: string; approved: boolean };
+  "flat.decided": { flatId: string; version: number; approved: boolean };
   "flat.live": { flatId: string };
   "flat.price_dropped": { flatId: string; from: number; to: number };
   "deal.unlocked": { dealId: string };

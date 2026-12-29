@@ -16,7 +16,8 @@
     "test": "concurrently -g -n core,api,infra \"npm test -w @homefinder/core\" \"npm test -w @homefinder/api\" \"npm test -w @homefinder/infra\"",
     "typecheck": "concurrently -g -n core,api,web,infra \"npm run typecheck -w @homefinder/core\" \"npm run typecheck -w @homefinder/api\" \"npm run typecheck -w @homefinder/web\" \"npm run typecheck -w @homefinder/infra\"",
     "build": "npm run build -w @homefinder/web",
-    "journey": "node scripts/journey.mjs"
+    "journey": "node scripts/journey.mjs",
+    "browser": "node scripts/browser.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

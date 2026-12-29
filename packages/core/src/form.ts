@@ -63,6 +63,12 @@ export interface FormProblem {
 }
 export type FormCheck = { ok: true; form: FlatForm } | { ok: false; problems: FormProblem[] };
 
+const EMPTY_SECTION: Record<string, string> = {
+  layout: "Fill in the layout", possession: "Say if the flat is ready, and the move-in date", materials: "Choose every material", amenities: "Mark every amenity", price: "Enter the price",
+};
+/** The validator's own words are for programmers. */
+const plain = (issue: { code?: string; message: string }) => (issue.code === "invalid_type" ? "is missing" : issue.code === "invalid_value" && issue.message.startsWith("Invalid") ? "choose one" : issue.message);
+
 const STEP_OF: Record<string, FormProblem["step"]> = { layout: 1, possession: 1, materials: 2, amenities: 3, price: 4 };
 
 function describe(path: PropertyKey[], fallback: string): string {
@@ -74,6 +80,7 @@ function describe(path: PropertyKey[], fallback: string): string {
     floor: "Floor number", totalFloors: "Total floors", facing: "Facing", ratePerSqft: "Rate per sq ft", otherCharges: "Other charges",
     readyBy: "Move-in date", status: "Construction status", noHiddenCharges: "Hidden charges",
   };
+  if (section === "layout" && key === "rooms" && path.length > 2) return `Room ${Number(path[2]) + 1}: ${({ name: "name", kind: "type", lengthFt: "length", widthFt: "width" } as Record<string, string>)[String(path[3])] ?? "size"} ${fallback}`;
   return key && names[key] ? `${names[key]}: ${fallback}` : fallback;
 }
 
@@ -85,7 +92,7 @@ export function checkForm(input: unknown): FormCheck {
     const problems: FormProblem[] = [];
     for (const issue of parsed.error.issues) {
       const missingSection = issue.path.length === 1 ? String(issue.path[0]) : null;
-      const message = missingSection ? `Fill in the ${missingSection} section` : describe(issue.path, issue.code === "invalid_type" ? "is missing" : issue.message);
+      const message = missingSection ? (EMPTY_SECTION[missingSection] ?? plain(issue)) : describe(issue.path, plain(issue));
       if (seen.has(message)) continue;
       seen.add(message);
       problems.push({ step: STEP_OF[String(issue.path[0])] ?? 1, path: issue.path.map(String).join("."), message });

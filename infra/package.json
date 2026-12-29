@@ -9,6 +9,6 @@
     "synth": "cdk synth --quiet",
     "deploy": "cdk deploy --all"
   },
-  "dependencies": { "aws-cdk-lib": "^2.279.0", "constructs": "^10.0.0" },
+  "dependencies": { "@homefinder/core": "*", "aws-cdk-lib": "^2.279.0", "constructs": "^10.0.0" },
   "devDependencies": { "aws-cdk": "^2.0.0", "esbuild": "^0.28.0" }
 }

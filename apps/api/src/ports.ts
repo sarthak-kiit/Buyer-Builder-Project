@@ -30,6 +30,9 @@ export interface Files {
   uploadForm(key: string, contentType: string, maxBytes: number): Promise<UploadForm>;
   link(key: string): Promise<string>;
   remove(key: string): Promise<void>;
+  /** False when the browser asked for an upload form but never sent the file. */
+  exists(key: string): Promise<boolean>;
+  copy(from: string, to: string): Promise<void>;
 }
 
 export interface Mail { id: string; to: string; subject: string; text: string }

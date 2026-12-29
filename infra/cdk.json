@@ -1,0 +1,7 @@
+{
+  "app": "node --import tsx bin/homefinder.ts",
+  "context": {
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/customresources:installLatestAwsSdkDefault": false
+  }
+}

@@ -31,7 +31,15 @@
   body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; }
   h1, h2, h3 { font-weight: 650; line-height: 1.15; text-wrap: balance; letter-spacing: -0.01em; }
   :focus-visible { outline: 3px solid var(--color-buyer); outline-offset: 2px; border-radius: 4px; }
+  fieldset { min-width: 0; } /* Browsers do not let a fieldset shrink by default. */
   button:not(:disabled), select, summary { cursor: pointer; }
   .money { font-variant-numeric: tabular-nums; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+}
+
+/* Map pins are plain elements made by the map library, so they are styled here. */
+@layer components {
+  .hf-pin { padding: 2px 8px; border: 2px solid var(--color-card); border-radius: 8px; background: var(--color-buyer); color: #fff; font: 650 0.8125rem/1.4 var(--font-sans); white-space: nowrap; box-shadow: 0 1px 3px rgb(23 32 43 / 0.35); }
+  .hf-pin[data-on] { z-index: 2; background: var(--color-score); color: var(--color-ink); }
+  .maplibregl-map { font: inherit; }
 }

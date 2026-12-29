@@ -47,6 +47,12 @@ describe("form gate", () => {
     expect(r.ok).toBe(false);
     if (!r.ok) expect(new Set(r.problems.map((p) => p.step))).toEqual(new Set([1, 2, 3, 4]));
   });
+  it("speaks plainly about unanswered questions", () => {
+    const f = sampleForm() as any;
+    delete f.layout.facing; delete f.possession; f.layout.rooms[1] = { name: "Bedroom 1" };
+    const r = checkForm(f);
+    expect(!r.ok && r.problems.map((p) => p.message)).toEqual(["Room 2: type choose one", "Room 2: length is missing", "Room 2: width is missing", "Facing: choose one", "Say if the flat is ready, and the move-in date"]);
+  });
   it("names a missing material", () => {
     const f = sampleForm() as any;
     delete f.materials.floor;

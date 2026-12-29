@@ -41,7 +41,7 @@ function match(pattern: string, path: string): Record<string, string> | null {
   const params: Record<string, string> = {};
   for (let i = 0; i < a.length; i++) {
     const seg = a[i]!;
-    if (seg.startsWith("{")) params[seg.slice(1, -1)] = decodeURIComponent(b[i]!);
+    if (seg.startsWith("{")) params[seg.slice(1, -1)] = b[i]!; // Always an id, so there is nothing to decode.
     else if (seg !== b[i]) return null;
   }
   return params;

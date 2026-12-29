@@ -8,3 +8,4 @@ cdk.out/
 next-env.d.ts
 *.tsbuildinfo
 e2e-shots/
+infra/dist/

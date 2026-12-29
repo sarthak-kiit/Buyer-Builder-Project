@@ -59,7 +59,7 @@ const field = "w-full rounded-lg border border-line bg-card px-3 min-h-11 text-b
 export function Field({ label, hint, error, children, htmlFor }: { label: ReactNode; hint?: ReactNode; error?: ReactNode; children: ReactNode; htmlFor?: string }) {
   return <div><label htmlFor={htmlFor} className="mb-1 block font-semibold">{label}</label>{children}{hint && !error && <p className="mt-1 text-sm text-muted">{hint}</p>}{error && <p className="mt-1 text-sm font-semibold text-bad">{error}</p>}</div>;
 }
-export const Input = ({ className, ...p }: InputHTMLAttributes<HTMLInputElement>) => <input className={cx(field, className)} {...p} />;
+export const Input = ({ className, ...p }: ComponentProps<"input">) => <input className={cx(field, className)} {...p} />;
 export const Select = ({ className, ...p }: SelectHTMLAttributes<HTMLSelectElement>) => <select className={cx(field, className)} {...p} />;
 export const Textarea = ({ className, ...p }: TextareaHTMLAttributes<HTMLTextAreaElement>) => <textarea className={cx(field, "py-2", className)} rows={3} {...p} />;
 /** A checkbox or radio drawn as a pill. */

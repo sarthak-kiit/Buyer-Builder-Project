@@ -3,7 +3,7 @@ import type { FlatForm } from "./form";
 
 /**
  * Government charges are ESTIMATES for sample data. Rates change, so they live in one place.
- * Checked in December 2026 against secondary sources, see docs/DESIGN-REVIEW.md.
+ * Checked in December 2026. Only the 5% stamp duty was confirmed in the law itself, see docs/DESIGN-REVIEW.md.
  */
 export const RATES = {
   gstUnderConstruction: 0.05,

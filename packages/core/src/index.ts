@@ -8,3 +8,4 @@ export * from "./price-check";
 export * from "./compare";
 export * from "./ask";
 export * from "./api";
+export * from "./handover";
